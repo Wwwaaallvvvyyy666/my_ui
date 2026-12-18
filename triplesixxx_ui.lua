@@ -471,14 +471,26 @@ function Triplesixxx:MakeNotify(NotifyConfig)
 		Top.BorderSizePixel = 0
 		Top.Parent = NotifyFrameReal
 
+		local hasIcon = NotifyConfig.Icon ~= nil
+
 		local Icon = Instance.new("ImageLabel")
 		Icon.BackgroundTransparency = 1
-		Icon.Size = UDim2.new(0, 50, 0, 50)
-		Icon.Position = UDim2.new(0, -12, 0.9, 0)
+		Icon.Size = UDim2.new(0, 22, 0, 22)
+		Icon.Position = UDim2.new(0, 12, 0.5, 0)
 		Icon.AnchorPoint = Vector2.new(0, 0.5)
+		Icon.ImageColor3 = Color3.fromRGB(255, 255, 255)
 		Icon.Image = ""
 		Icon.Visible = false
 		Icon.Parent = Top
+
+		if hasIcon then
+			Icon.Visible = true
+			if Icons and Icons[NotifyConfig.Icon] then
+				Icon.Image = Icons[NotifyConfig.Icon]
+			else
+				Icon.Image = NotifyConfig.Icon
+			end
+		end
 
 		local Title = Instance.new("TextLabel")
 		Title.Font = Enum.Font.GothamBold
@@ -487,8 +499,8 @@ function Triplesixxx:MakeNotify(NotifyConfig)
 		Title.TextXAlignment = Enum.TextXAlignment.Left
 		Title.BackgroundTransparency = 1
 		Title.TextColor3 = NotifyConfig.Color
-		Title.Size = UDim2.new(1, 0, 1, 0)
-		Title.Position = UDim2.new(0, 10, 0, 0)
+		Title.Size = UDim2.new(1, hasIcon and -46 or 0, 1, 0)
+		Title.Position = UDim2.new(0, hasIcon and 42 or 10, 0, 0)
 		Title.Parent = Top
 
 		local Close = Instance.new("TextButton")
@@ -520,13 +532,13 @@ function Triplesixxx:MakeNotify(NotifyConfig)
 		Content.TextSize = 13
 		Content.BackgroundTransparency = 1
 		Content.TextColor3 = Color3.fromRGB(220, 220, 220)
-		Content.Position = UDim2.new(0, 10, 0, 27)
-		Content.Size = UDim2.new(1, -20, 0, 13)
+		Content.Position = UDim2.new(0, hasIcon and 42 or 10, 0, 27)
+		Content.Size = UDim2.new(1, hasIcon and -52 or -20, 0, 13)
 		Content.Parent = NotifyFrameReal
 
 		task.wait()
 		local lines = math.max(1, math.ceil(Content.TextBounds.X / math.max(1, Content.AbsoluteSize.X)))
-		Content.Size = UDim2.new(1, -20, 0, 13 + (13 * (lines - 1)))
+		Content.Size = UDim2.new(1, hasIcon and -52 or -20, 0, 13 + (13 * (lines - 1)))
 
 		if Content.AbsoluteSize.Y < 27 then
 			NotifyFrame.Size = UDim2.new(1, 0, 0, 65)
@@ -566,14 +578,21 @@ function Triplesixxx:MakeNotify(NotifyConfig)
 	return NotifyFunction
 end
 
-function triplesixxx(msg, delay, color, title, desc)
+function AddNotify(msg, delay, color, title, desc, icon)
 	return Triplesixxx:MakeNotify({
 		Title = title or "Triplesixxx",
 		Description = desc or "Notification",
 		Content = msg or "Content",
 		Color = color or Color3.fromRGB(255, 30, 30),
 		Delay = delay or 4,
+		Icon = icon,
 	})
+end
+
+Triplesixxx.AddNotify = AddNotify
+
+function triplesixxx(msg, delay, color, title, desc, icon)
+	return AddNotify(msg, delay, color, title, desc, icon)
 end
 
 function Triplesixxx:MakeOverlay(OverlayConfig)
