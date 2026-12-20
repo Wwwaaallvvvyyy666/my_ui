@@ -1,4 +1,4 @@
-local Triplesixxx = loadstring(game:HttpGet("https://raw.githubusercontent.com/Wwwaaallvvvyyy666/my_ui/refs/heads/main/triplesixxx_ui.lua"))()
+local Triplesixxx = loadstring(game:HttpGet("http://localhost:3000/gui.lua?t=" .. tostring(tick())))()
 
 local Window = Triplesixxx:Window({
 	Title = "Triplesixxx Sample",
@@ -22,7 +22,7 @@ PlayerSection:AddParagraph({
 	Icon = "user",
 })
 
-PlayerSection:AddSlider({
+PlayerSection:AddInput({
 	Title = "Walk Speed",
 	Min = 16,
 	Max = 100,
@@ -36,7 +36,7 @@ PlayerSection:AddSlider({
 	end,
 })
 
-PlayerSection:AddSlider({
+PlayerSection:AddInput({
 	Title = "Jump Power",
 	Min = 50,
 	Max = 200,
