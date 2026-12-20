@@ -722,8 +722,6 @@ function Triplesixxx:Window(GuiConfig)
 	local TextLabel1 = Instance.new("TextLabel")
 	local Close = Instance.new("TextButton")
 	local ImageLabel1 = Instance.new("ImageLabel")
-	local Min = Instance.new("TextButton")
-	local ImageLabel2 = Instance.new("ImageLabel")
 	local LayersTab = Instance.new("Frame")
 	local UICorner2 = Instance.new("UICorner")
 	local DecideFrame = Instance.new("Frame")
@@ -863,29 +861,6 @@ function Triplesixxx:Window(GuiConfig)
 	ImageLabel1.Visible = false
 	ImageLabel1.Parent = Close
 
-	Min.Font = Enum.Font.GothamBold
-	Min.Text = "-"
-	Min.TextYAlignment = Enum.TextYAlignment.Center
-	Min.TextColor3 = Color3.fromRGB(200, 200, 200)
-	Min.TextSize = 12
-	Min.AnchorPoint = Vector2.new(1, 0.5)
-	Min.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-	Min.BackgroundTransparency = 0.97
-	Min.BorderSizePixel = 0
-	Min.Position = UDim2.new(1, -44, 0.5, 0)
-	Min.Size = UDim2.new(0, 32, 0, 32)
-	Min.Name = "Min"
-	Min.Parent = Top
-
-	ImageLabel2.Visible = false
-	ImageLabel2.Parent = Min
-	ImageLabel2.ImageTransparency = 0.2
-	ImageLabel2.BorderColor3 = Color3.fromRGB(0, 0, 0)
-	ImageLabel2.BorderSizePixel = 0
-	ImageLabel2.Position = UDim2.new(0.5, 0, 0.5, 0)
-	ImageLabel2.Size = UDim2.new(1, -9, 1, -9)
-	ImageLabel2.Parent = Min
-
 	LayersTab.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	LayersTab.BackgroundTransparency = 0.9990000128746033
 	LayersTab.BorderColor3 = Color3.fromRGB(0, 0, 0)
@@ -988,10 +963,6 @@ function Triplesixxx:Window(GuiConfig)
 			Triplesixxxex:Destroy()
 		end
 	end
-
-	Min.Activated:Connect(function()
-		DropShadowHolder.Visible = false
-	end)
 
 	Close.Activated:Connect(function()
 		local Overlay = Instance.new("Frame")
