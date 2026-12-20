@@ -1,4 +1,4 @@
-local Triplesixxx = loadstring(game:HttpGet("http://localhost:3000/gui.lua?t=" .. tostring(tick())))()
+local Triplesixxx = loadstring(game:HttpGet("https://raw.githubusercontent.com/Wwwaaallvvvyyy666/my_ui/refs/heads/main/triplesixxx_ui.lua"))()
 
 local Window = Triplesixxx:Window({
 	Title = "Triplesixxx Sample",
