@@ -853,7 +853,7 @@ function Triplesixxx:Window(GuiConfig)
 	Close.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	Close.BackgroundTransparency = 0.97
 	Close.BorderSizePixel = 0
-	Close.Position = UDim2.new(1, -8, 0.5, 0)
+	Close.Position = UDim2.new(1, -8, 0, 19)
 	Close.Size = UDim2.new(0, 32, 0, 32)
 	Close.Name = "Close"
 	Close.Parent = Top
